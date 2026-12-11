@@ -1,0 +1,9 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: ocp-demo-2
+  labels:
+    app: ocp-demo-2
+spec:
+  lookupPolicy:
+    local: true

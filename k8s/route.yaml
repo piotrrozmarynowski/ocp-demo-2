@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: ocp-demo-2
+  labels:
+    app: ocp-demo-2
+spec:
+  to:
+    kind: Service
+    name: ocp-demo-2
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
