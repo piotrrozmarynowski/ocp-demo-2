@@ -7,6 +7,8 @@ Pokazuje "Hello world" + datę i czas uruchomienia.
 ## Instalacja
 
 ```bash
+git clone https://github.com/piotrrozmarynowski/ocp-demo-2.git
+cd ocp-demo
 oc new-project ocp-demo-2
 oc apply -f k8s/
 oc new-build --name=ocp-demo-2 --binary --strategy=docker
