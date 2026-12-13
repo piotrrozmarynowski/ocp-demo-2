@@ -13,7 +13,6 @@ oc new-project ocp-demo-2
 oc apply -f k8s/
 oc new-build --name=ocp-demo-2 --binary --strategy=docker
 oc start-build ocp-demo-2 --from-dir=. --follow
-oc get route ocp-demo-2
 ```
 
 Zmiana po wdrożeniu, bez edycji pliku:
