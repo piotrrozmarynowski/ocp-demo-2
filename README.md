@@ -8,7 +8,7 @@ Pokazuje "Hello world" + dane poda.
 
 ```bash
 git clone https://github.com/piotrrozmarynowski/ocp-demo-2.git
-cd ocp-demo
+cd ocp-demo-2
 oc new-project ocp-demo-2
 oc apply -f k8s/
 oc new-build --name=ocp-demo-2 --binary --strategy=docker
