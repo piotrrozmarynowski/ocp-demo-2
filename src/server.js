@@ -7,7 +7,6 @@ const APP_NAME = 'ocp-demo-2';
 const PORT = parseInt(process.env.PORT, 10) || 8080;
 // Data uruchomienia = moment startu procesu (a nie moment żądania).
 const STARTED_AT = new Date();
-const NO_DATA = 'brak danych';
 
 // Format: YYYY-MM-DD HH:mm:ss (czas lokalny procesu; strefę ustawia zmienna TZ).
 function formatDate(d) {
@@ -34,34 +33,20 @@ function escapeHtml(value) {
   ));
 }
 
-// Limit pamięci kontenera (cgroup). Brak limitu = 0 albo wartość większa niż pamięć węzła.
-function containerMemoryLimit() {
-  const limit = typeof os.constrainedMemory === 'function' ? os.constrainedMemory() : 0;
-  return limit > 0 && limit < os.totalmem() ? formatMB(limit) : 'brak limitu';
-}
-
-// Wiersze tabeli: [nazwa, wartość, skąd dana / co pokazuje].
+// Wiersze tabeli: [nazwa, wartość].
 function collectRows() {
-  const mem = process.memoryUsage();
   return [
-    ['Aplikacja uruchomiona', formatDate(STARTED_AT), 'moment startu procesu'],
-    ['Czas działania procesu', formatDuration(process.uptime()), 'process.uptime(): zeruje się przy restarcie poda'],
-    ['Pamięć procesu (RSS)', formatMB(mem.rss), 'process.memoryUsage().rss: to, co zajmuje sama aplikacja'],
-    ['Sterta Node.js (heapUsed)', formatMB(mem.heapUsed), 'process.memoryUsage().heapUsed'],
-    ['Pamięć węzła (całkowita)', formatMB(os.totalmem()), 'os.totalmem(): pamięć całego węzła, a nie kontenera'],
-    ['Pamięć węzła (wolna)', formatMB(os.freemem()), 'os.freemem(): wolna pamięć węzła'],
-    ['Limit pamięci kontenera', containerMemoryLimit(), 'os.constrainedMemory(): limit z cgroup (limits.memory w Deploymencie)'],
-    ['Rdzenie CPU węzła', os.cpus().length, 'os.cpus(): rdzenie węzła, a nie limit CPU kontenera'],
-    ['Węzeł (spec.nodeName)', process.env.NODE_NAME || NO_DATA, 'Downward API: zmienna NODE_NAME'],
-    ['IP węzła (status.hostIP)', process.env.HOST_IP || NO_DATA, 'Downward API: zmienna HOST_IP'],
-    ['Pod', os.hostname(), 'os.hostname()'],
+    ['Aplikacja uruchomiona', formatDate(STARTED_AT)],
+    ['Czas działania procesu', formatDuration(process.uptime())],
+    ['Pamięć procesu (RSS)', formatMB(process.memoryUsage().rss)],
+    ['Pod', os.hostname()],
   ];
 }
 
 function render() {
   const rows = collectRows()
-    .map(([name, value, source]) =>
-      `    <tr><th>${escapeHtml(name)}</th><td>${escapeHtml(value)}</td><td><small>${escapeHtml(source)}</small></td></tr>`)
+    .map(([name, value]) =>
+      `    <tr><th>${escapeHtml(name)}</th><td>${escapeHtml(value)}</td></tr>`)
     .join('\n');
   return `<!DOCTYPE html>
 <html lang="pl">
@@ -73,7 +58,6 @@ function render() {
     table { margin: 2em auto; border-collapse: collapse; text-align: left; }
     th, td { padding: 6px 14px; border-bottom: 1px solid #ddd; }
     th { font-weight: 600; }
-    small { color: #666; }
   </style>
 </head>
 <body>
