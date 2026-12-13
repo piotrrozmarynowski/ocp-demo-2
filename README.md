@@ -2,7 +2,7 @@
 
 Aplikacja demo do uruchomienia w openshift, wersja z manifestami YAML (`k8s/`).
 
-Pokazuje "Hello world" + datę i czas uruchomienia.
+Pokazuje "Hello world" + dane poda.
 
 ## Instalacja
 
